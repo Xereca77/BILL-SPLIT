@@ -3,8 +3,8 @@
   "short_name": "Bill Split",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#121212",
-  "theme_color": "#121212",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "description": "Track hostel bills, custom splits, and remaining loans between friends.",
   "icons": [
     {
