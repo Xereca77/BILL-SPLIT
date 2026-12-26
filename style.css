@@ -254,7 +254,23 @@ h1, h2, h3, p { margin: 0; }
     align-items: flex-start;
 }
 .section-head .muted { max-width: 28ch; text-align: right; }
+.section-head.stack-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+}
+.section-head.stack-head .muted {
+    max-width: none;
+    text-align: left;
+    width: 100%;
+    overflow-wrap: anywhere;
+}
 .section-head h2, .card h2, .loan-card h3, .friend-card h3 { font-size: 1.08rem; }
+.share-actions { margin-top: 14px; justify-content: flex-start; }
+.row > span { min-width: 0; overflow-wrap: anywhere; }
+.row > strong { white-space: nowrap; flex: 0 0 auto; }
+.give-row { align-items: flex-start; }
+.give-row span { line-height: 1.35; }
 
 .person-line, .identity {
     display: flex;

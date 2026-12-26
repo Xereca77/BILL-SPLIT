@@ -1,4 +1,4 @@
-import { friendById } from "./logic.js";
+import { friendById, parseBackup, settlementText, stateToJson } from "./logic.js";
 import {
   addBill,
   addFriend,
@@ -6,11 +6,13 @@ import {
   deleteFriend,
   loadState,
   renameFriend,
+  replaceState,
   setShareSettled,
   updateBill,
 } from "./store.js";
 import {
   billFormModal,
+  downloadFile,
   pageMeta,
   readBillForm,
   renameModal,
@@ -173,8 +175,52 @@ document.body.addEventListener("click", (event) => {
     }
     render();
     showToast("Friend deleted.");
+    return;
+  }
+
+  if (event.target.closest("[data-share-whatsapp]")) {
+    shareSettlements();
+    return;
+  }
+
+  if (event.target.closest("[data-export-backup]")) {
+    downloadFile("bill-split-backup.json", stateToJson(state.data), "application/json");
+    showToast("Backup downloaded.");
+    return;
+  }
+
+  if (event.target.closest("[data-import-backup]")) {
+    document.getElementById("backupFile")?.click();
   }
 });
+
+document.body.addEventListener("change", async (event) => {
+  if (event.target.id !== "backupFile") return;
+  const file = event.target.files?.[0];
+  event.target.value = "";
+  if (!file) return;
+  const parsed = parseBackup(await file.text());
+  if (!parsed.ok) {
+    showToast(parsed.error);
+    return;
+  }
+  if (!confirm("Import this backup? It replaces the records saved in this browser.")) return;
+  state.data = replaceState(parsed.state);
+  state.personId = null;
+  render();
+  showToast("Backup imported.");
+});
+
+async function shareSettlements() {
+  const text = settlementText(state.data);
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Settlement text copied.");
+  } catch {
+    showToast("Could not copy automatically. WhatsApp will still open.");
+  }
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+}
 
 document.body.addEventListener("submit", (event) => {
   if (event.target.id === "friendForm") {

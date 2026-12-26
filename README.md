@@ -10,7 +10,9 @@ Room bill tracker for friends who take turns paying for snacks and dinner.
 - Include every friend at once, or choose friends yourself
 - Mark who has paid their share and who still remains
 - Dashboard showing who has to give money to which friend, after canceling debts between two people
-- Personal dashboard for every friend: their debt, and how much money has to be paid to them
+- Personal dashboard for every friend: their debt, and how much money is owed to them
+- Share the current settlements to WhatsApp
+- Export and import a JSON backup
 
 ## Run locally
 

@@ -65,7 +65,7 @@ export function renderDashboard(state) {
     </section>
 
     <section class="card">
-      <div class="section-head">
+      <div class="section-head stack-head">
         <h2>Who has to give money</h2>
         <span class="muted">After canceling debts between two friends</span>
       </div>
@@ -88,6 +88,9 @@ export function renderDashboard(state) {
               .join("")}</div>`
           : `<p class="muted">No debts left. Mutual amounts canceled out.</p>`
       }
+      <div class="actions share-actions">
+        <button class="btn" type="button" data-share-whatsapp>Share to WhatsApp</button>
+      </div>
     </section>
 
     <section class="loan-grid">
@@ -109,7 +112,7 @@ export function renderDashboard(state) {
                 ? person.owesTo
                     .map(
                       (item) =>
-                        `<div class="row"><span>Give ${escapeHtml(friendName(state, item.friendId))}</span><strong class="amount-owe">${formatMoney(item.amount)}</strong></div>`
+                        `<div class="row give-row"><span>Give ${escapeHtml(friendName(state, item.friendId))}</span><strong class="amount-owe">${formatMoney(item.amount)}</strong></div>`
                     )
                     .join("")
                 : `<p class="muted">Does not have to give anyone money.</p>`
@@ -218,7 +221,7 @@ export function renderFriends(state) {
             </div>
             <div class="stack">
               <div class="row"><span class="muted">Debt</span><strong class="amount-owe">${formatMoney(person.owes)}</strong></div>
-              <div class="row"><span class="muted">To be paid to him</span><strong class="amount-get">${formatMoney(person.collect)}</strong></div>
+              <div class="row"><span class="muted">Owed to them</span><strong class="amount-get">${formatMoney(person.collect)}</strong></div>
             </div>
             <div class="actions">
               <button class="btn" type="button" data-open-person="${friend.id}">Dashboard</button>
@@ -230,6 +233,17 @@ export function renderFriends(state) {
             .join("")}</section>`
         : emptyState("No friends yet", "Add the people who share snacks and dinner with you.", null, null)
     }
+    <section class="card">
+      <div class="section-head stack-head">
+        <h2>Backup</h2>
+        <span class="muted">Records stay in this browser. Export a JSON file if you want a copy.</span>
+      </div>
+      <div class="actions share-actions">
+        <button class="btn" type="button" data-export-backup>Export backup</button>
+        <button class="btn-ghost" type="button" data-import-backup>Import backup</button>
+        <input id="backupFile" type="file" accept="application/json,.json" hidden>
+      </div>
+    </section>
   `;
 }
 
@@ -259,12 +273,12 @@ export function renderPerson(state, friendId) {
 
     <section class="grid-2">
       <article class="stat"><span>Has to give</span><strong class="amount-owe">${formatMoney(person.owes)}</strong></article>
-      <article class="stat"><span>To be paid to him</span><strong class="amount-get">${formatMoney(person.collect)}</strong></article>
+      <article class="stat"><span>Owed to them</span><strong class="amount-get">${formatMoney(person.collect)}</strong></article>
     </section>
 
     <section class="grid-2">
       <article class="card">
-        <div class="section-head"><h2>He has to give</h2></div>
+        <div class="section-head"><h2>Has to give</h2></div>
         ${
           person.owesTo.length
             ? `<div class="stack">${person.owesTo
@@ -286,7 +300,7 @@ export function renderPerson(state, friendId) {
         }
       </article>
       <article class="card">
-        <div class="section-head"><h2>Money to pay him</h2></div>
+        <div class="section-head"><h2>Owed to them</h2></div>
         ${
           person.collectFrom.length
             ? `<div class="stack">${person.collectFrom
@@ -304,13 +318,13 @@ export function renderPerson(state, friendId) {
               </div>`
                 )
                 .join("")}</div>`
-            : `<p class="muted">Nobody has to pay him right now.</p>`
+            : `<p class="muted">Nobody has to pay them right now.</p>`
         }
       </article>
     </section>
 
     <section class="card">
-      <div class="section-head"><h2>His bills</h2></div>
+      <div class="section-head"><h2>Their bills</h2></div>
       ${
         relatedBills.length
           ? `<div class="stack">${relatedBills
@@ -322,11 +336,11 @@ export function renderPerson(state, friendId) {
                   <div class="transfer">
                     <div>
                       <strong>${escapeHtml(bill.name)}</strong>
-                      <p class="muted">${formatDate(bill.date)} · ${paid ? "He paid this bill" : `Paid by ${escapeHtml(friendName(state, bill.paidBy))}`}</p>
+                      <p class="muted">${formatDate(bill.date)} · ${paid ? "Paid this bill" : `Paid by ${escapeHtml(friendName(state, bill.paidBy))}`}</p>
                     </div>
                     <div class="person-bill-meta">
                       <strong>${split ? formatMoney(split.amount) : formatMoney(billTotal(bill))}</strong>
-                      <span class="status ${remaining ? "open" : "done"}">${paid ? "Paid by him" : remaining ? "Still remaining" : "Share paid"}</span>
+                      <span class="status ${remaining ? "open" : "done"}">${paid ? "Paid this bill" : remaining ? "Still remaining" : "Share paid"}</span>
                     </div>
                   </div>`;
               })
@@ -530,6 +544,18 @@ export function renameModal(friend) {
 
 export function toast(message) {
   return `<div class="toast">${escapeHtml(message)}</div>`;
+}
+
+export function downloadFile(filename, content, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
 function emptyState(title, text, action, actionLabel) {

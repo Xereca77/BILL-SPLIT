@@ -8,7 +8,10 @@ import {
   netTransfers,
   normalizeState,
   pairwiseDebts,
+  parseBackup,
   remainingAmount,
+  settlementText,
+  stateToJson,
   validateBillInput,
 } from "../js/logic.js";
 
@@ -280,4 +283,21 @@ test("bill validation requires a name, payer, and custom amounts", () => {
     ],
   });
   assert.equal(mismatch.ok, false);
+});
+
+test("settlement text lists who pays whom", () => {
+  const text = settlementText(sampleState());
+  assert.match(text, /Bill Split settlements/);
+  assert.match(text, /Sai -> Rahul/);
+  assert.match(text, /Amit ->/);
+});
+
+test("JSON backup round-trips friends and bills", () => {
+  const original = sampleState();
+  const parsed = parseBackup(stateToJson(original));
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.state.friends.length, original.friends.length);
+  assert.equal(parsed.state.bills.length, original.bills.length);
+  assert.equal(parseBackup("{").ok, false);
+  assert.equal(parseBackup(JSON.stringify({ hello: true })).ok, false);
 });

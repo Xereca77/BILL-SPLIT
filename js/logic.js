@@ -351,3 +351,32 @@ export function dashboardTotals(state) {
     settleNow,
   };
 }
+
+export function settlementText(state) {
+  const transfers = netTransfers(state);
+  if (!transfers.length) return "Bill Split: no debts left.";
+  return [
+    "Bill Split settlements",
+    ...transfers.map(
+      (item) => `${friendName(state, item.fromId)} -> ${friendName(state, item.toId)} ${formatMoney(item.amount)}`
+    ),
+  ].join("\n");
+}
+
+export function stateToJson(state) {
+  const clean = normalizeState(state);
+  return JSON.stringify({ version: 1, friends: clean.friends, bills: clean.bills }, null, 2);
+}
+
+export function parseBackup(text) {
+  let raw;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return { ok: false, error: "That file is not valid JSON." };
+  }
+  if (!raw || typeof raw !== "object" || (!Array.isArray(raw.friends) && !Array.isArray(raw.bills))) {
+    return { ok: false, error: "This file is not a Bill Split backup." };
+  }
+  return { ok: true, state: normalizeState(raw) };
+}
