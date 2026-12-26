@@ -1,10 +1,13 @@
-const CACHE = "bill-split-v22";
+const CACHE = "bill-split-v23";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./manifest.json",
   "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./apple-touch-icon.png",
   "./js/app.js",
   "./js/ui.js",
   "./js/store.js",

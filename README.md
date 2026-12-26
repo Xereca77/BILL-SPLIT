@@ -20,6 +20,10 @@ python -m http.server 8766
 
 Then open http://localhost:8766
 
+## Phone app
+
+Open https://xereca77.github.io/BILL-SPLIT/ on the phone, then use the browser menu to install or add it to the home screen.
+
 ## Tests
 
 ```bash
