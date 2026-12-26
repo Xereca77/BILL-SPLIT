@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#121212">
+    <meta name="description" content="Track hostel bills, custom splits, and who still has to pay whom.">
+    <title>Bill Split</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg">
+</head>
+<body>
+    <div id="app" class="app">
+        <aside class="sidebar" aria-label="Main navigation">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <div>
+                    <strong>Bill Split</strong>
+                    <p>Hostel splits</p>
+                </div>
+            </div>
+            <nav id="sideNav" class="side-nav"></nav>
+        </aside>
+
+        <div class="workspace">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow" id="pageEyebrow">Overview</p>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <button class="btn" type="button" id="quickAddButton">Add bill</button>
+            </header>
+            <main id="view" class="view" tabindex="-1"></main>
+        </div>
+
+        <nav id="bottomNav" class="bottom-nav" aria-label="Mobile navigation"></nav>
+    </div>
+
+    <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+    <div id="modalRoot"></div>
+
+    <noscript>
+        <p class="noscript">Bill Split needs JavaScript to save and show your records.</p>
+    </noscript>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>
